@@ -105,7 +105,7 @@ body:has(dialog[open]){overflow:hidden}
 
 .actions{display:grid;grid-template-columns:repeat(2,1fr);width:min(96%,34vw);margin:auto;gap:12px}
 .actions a{padding:0 .4em;white-space:nowrap;width:100%;min-height:3.1em}
-#android{grid-row:2;grid-column:1}
+#windows{grid-column:1/-1;grid-row:1}
 .intro p{margin:1.5vw 0 1.8vw}
 .intro{padding-bottom:0}
 @media(max-width:1250px){.actions{width:min(98%,420px)}}
@@ -114,8 +114,8 @@ body:has(dialog[open]){overflow:hidden}
  .intro p{margin:16px 8px 22px}
 }
 @media(pointer:coarse),(max-width:850px){
- .actions #android{grid-row:1;background:linear-gradient(#ffe396,#edab47);color:#201505;box-shadow:inset 0 0 0 2px #ac6e23}
- .mobile-play{grid-area:1/2}
+ .actions #android{grid-area:1/1/2/-1;background:linear-gradient(#ffe396,#edab47);color:#201505;box-shadow:inset 0 0 0 2px #ac6e23}
+ .actions #windows{grid-area:2/1}
  .actions #windows{background:#080e22ef;color:#ffda89;border-color:#edc070;box-shadow:inset 0 0 0 3px #090f23,inset 0 0 0 4px #dfb76766}
 }
 @media(max-width:370px){.actions a{font-size:12px;gap:5px}}
