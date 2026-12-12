@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="bell-192.png">
+<title>Play Ashvale — The Thirteenth Bell</title>
+<link rel="icon" href="bell.svg">
+<link rel="stylesheet" href="play.css">
+<script defer src="game/index.js"></script>
+<script defer src="play.js"></script>
+</head>
+<body>
+<div id="screen">
+<header>
+<a href="index.html" aria-label="Return to Ashvale home">‹ Home</a>
+<button data-code="KeyM">Menu</button>
+<button data-code="KeyI">Bag</button>
+<button data-code="F5">Save</button>
+<button data-code="KeyX">Skip</button>
+<button id="full" aria-label="Toggle fullscreen">⛶</button>
+</header>
+<main>
+<canvas id="canvas" width="640" height="360" tabindex="0" aria-label="Ashvale game"></canvas>
+<div id="pad" role="group" aria-label="Drag to move or navigate menus">
+<i data-dir="KeyW">▲</i><i data-dir="KeyA">◀</i><i data-dir="KeyS">▼</i><i data-dir="KeyD">▶</i>
+</div>
+<div id="buttons"><button data-code="KeyE">Act</button><button data-code="Escape">Back</button></div>
+</main>
+</div>
+<section id="loading" role="status"><img src="bell.svg" alt=""><strong>Entering Bellhaven…</strong><progress></progress><button id="start" hidden>Start fullscreen</button><a href="index.html">Return home</a></section>
+</body>
+</html>
+
+
+
