@@ -8,6 +8,7 @@ let held = new Set();
 // Godot listens for physical keys on its canvas. Combine fingers before releasing a key.
 function syncKeys() {
   const next = new Set([...touches.values()].flat());
+  if (next.size === held.size && [...next].every(code => held.has(code))) return;
   for (const code of new Set([...held, ...next])) {
     const down = next.has(code);
     if (held.has(code) === down) continue;
@@ -95,6 +96,7 @@ async function launch() {
   try {
     const engine = new Engine({
       canvas, canvasResizePolicy: 0, executable: "game/index",
+      fileSizes: { "game/index.wasm": 38156010, "game/index.pck": 13509900 },
       onExit: () => status("Thanks for playing Ashvale.")
     });
     await engine.startGame({
