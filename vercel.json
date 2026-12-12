@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/downloads/Ashvale.exe",
+      "destination": "https://media.githubusercontent.com/media/MUKILLESH/Ashavale_landing_page/main/downloads/Ashvale.exe",
+      "permanent": false
+    }
+  ]
+}
