@@ -15,7 +15,7 @@
   <a class="brand" href="#home"><img src="bell.svg" alt="">Ashvale</a>
   <nav aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#screenshots">Screenshots</a><a href="#story">Story</a><a href="#controls">Controls</a></nav>
   <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound off</span></button>
-  <audio loop preload="none" src="media/mus_bellhaven.ogg"></audio>
+  <audio loop preload="none" src="media/mus_bellhaven.mp3" data-fallback="media/mus_bellhaven.ogg"></audio>
 </header>
 <main>
 <section class="hero" aria-labelledby="title">
@@ -63,7 +63,7 @@
   <a href="#home">Back to top ↑</a>
 </section>
 </main>
-<dialog id="availability" aria-labelledby="notice"><button class="close" aria-label="Close">×</button><img src="bell.svg" alt=""><h2 id="notice"></h2><p></p><a href="#screenshots">View screenshots</a></dialog>
+<dialog id="availability" aria-labelledby="notice"><button class="close" aria-label="Close">×</button><img src="bell.svg" alt=""><h2 id="notice"></h2><p></p><button id="retry-sound">Try sound again</button></dialog>
 <dialog id="viewer" aria-label="Screenshot viewer"><button class="close" aria-label="Close">×</button><img alt=""><div><button class="arrow" aria-label="Previous screenshot">‹</button><span aria-live="polite"></span><button class="arrow" aria-label="Next screenshot">›</button></div></dialog>
 </body>
 </html>

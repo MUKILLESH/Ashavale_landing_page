@@ -8,7 +8,7 @@ function notifyPlayer(title, message) {
 for (const [id, url] of Object.entries(releases)) {
   document.getElementById(id).href = url;
 }
-find("#availability a").onclick = () => availability.close();
+
 document.querySelectorAll("dialog").forEach(dialog => {
   dialog.querySelector(".close").onclick = () => dialog.close();
   dialog.onclick = event => {
@@ -19,10 +19,32 @@ document.querySelectorAll("dialog").forEach(dialog => {
 const music = find("audio");
 const sound = find("#sound");
 music.volume = 0.4;
+const tracks = [music.getAttribute("src"), music.dataset.fallback];
+let attempt = 0;
 sound.onclick = async () => {
+  const id = ++attempt;
   if (!music.paused) return music.pause();
-  try { await music.play(); }
-  catch { notifyPlayer("Sound unavailable", "This browser couldn’t play Bellhaven’s theme."); }
+  const current = music.getAttribute("src");
+  const other = tracks.find(track => track !== current);
+  for (const track of [current, other]) {
+    if (music.error || music.getAttribute("src") !== track) music.src = track;
+    try {
+      await music.play();
+      return;
+    } catch (error) {
+      // A second tap can cancel playback while the first request is buffering.
+      if (id !== attempt || error.name === "AbortError") return;
+      if (error.name === "NotAllowedError") {
+        notifyPlayer("Sound blocked", "Allow this site to play audio in your browser settings, then try again.");
+        return;
+      }
+    }
+  }
+  notifyPlayer("Sound unavailable", "Bellhaven’s theme couldn’t load. Check your connection and try again.");
+};
+find("#retry-sound").onclick = () => {
+  availability.close();
+  sound.click();
 };
 function updateSound() {
   sound.setAttribute("aria-pressed", String(!music.paused));

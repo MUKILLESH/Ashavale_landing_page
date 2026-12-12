@@ -119,3 +119,4 @@ body:has(dialog[open]){overflow:hidden}
  .actions #windows{background:#080e22ef;color:#ffda89;border-color:#edc070;box-shadow:inset 0 0 0 3px #090f23,inset 0 0 0 4px #dfb76766}
 }
 @media(max-width:370px){.actions a{font-size:12px;gap:5px}}
+#retry-sound{padding:12px 20px;border:1px solid var(--line);color:var(--gold);border-radius:4px}
